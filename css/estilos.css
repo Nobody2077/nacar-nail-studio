@@ -61,82 +61,72 @@ a { color: inherit; }
 .cabecera .enlace-fino { text-decoration: none; padding: 10px 0; }
 @media (hover: hover) { .enlace-fino:hover { text-decoration-color: var(--tinta); } }
 
-/* ---------- Portada ---------- */
+/* ---------- Portada: NÁC|AR — la raya entre letras se abre en una ventana con forma de uña ---------- */
 .cabecera { position: absolute; inset: 0 0 auto; }
 .portada {
-  position: relative; height: 100svh; min-height: 620px; overflow: hidden;
-  display: grid; justify-items: center;
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 72px 16px max(20px, 3svh);
 }
-.titulo {
-  position: absolute; top: 15svh; left: 0; right: 0; z-index: 1;
-  text-align: center; font-weight: 400; line-height: 0.9;
+.rotulo {
+  display: flex; align-items: center; justify-content: center; gap: 2.4vw;
+  font: italic 400 17vw/0.9 var(--serif); letter-spacing: -0.03em;
+  margin-top: auto;   /* con el margin-top:auto del pie, el rótulo queda centrado en el espacio libre */
 }
-.titulo .linea { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.04em 0.08em; }
-.titulo .palabra { display: inline-block; }
-.titulo > .linea .palabra {
-  font: italic 400 clamp(6rem, 30vw, 17rem)/0.95 var(--serif); letter-spacing: -0.03em;
+/* cada mitad sube desde una ranura (SplitText letra por letra) */
+/* nowrap: SplitText vuelve cada letra un inline-block, y sin esto «Nác» se podía partir en dos líneas */
+.letras { flex: none; white-space: nowrap; display: inline-block; overflow: hidden; padding: 0.06em 0.06em 0.14em; margin: -0.06em -0.06em -0.14em; }
+.letras .txt, .letras .char { display: inline-block; }
+.ventana {
+  --vw: 42vw; --vh: min(92vw, 54svh);
+  position: relative; flex: none; overflow: hidden;
+  width: var(--vw); height: var(--vh);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;   /* almendra: punta arriba, base ancha */
+  background: #EAD3C9;
+  box-shadow: inset 0 0 0 1px rgb(184 138 122 / 0.35);
 }
-.titulo .sub {
-  display: block; margin-top: 0.4rem;
-  font: 500 0.78rem/1.4 var(--sans); letter-spacing: 0.45em; text-transform: uppercase; color: var(--tinta-suave);
-}
-.vitrina {
-  position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; z-index: 2;
-  height: 70svh; aspect-ratio: 756 / 1344; bottom: 6svh;
-  -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
-          mask-image: linear-gradient(#000 62%, transparent 92%);
-}
+.vitrina { position: absolute; inset: 0; transform-origin: 50% 30%; transition: transform 520ms var(--salida); }
 .vitrina img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0; filter: blur(8px); transform: scale(1.01);
-  transition: opacity 700ms var(--salida), filter 700ms var(--salida), transform 900ms var(--salida);
+  position: absolute; width: 156%; max-width: none; height: auto; left: -28%; top: -5%;
+  opacity: 0; filter: blur(8px);
+  transition: opacity 320ms var(--salida), filter 320ms var(--salida);
 }
-.vitrina img.activa { opacity: 1; filter: blur(0); transform: none; }
-/* la mano de la portada también se cierra en puño para cambiar de diseño */
-.vitrina { transform-origin: 50% 35%; }
-.js.listo.quieta .vitrina { transition: transform 520ms var(--salida); }
-.js.listo .vitrina.cerrada { transform: scale(0.98) translateY(6px); }
-.vitrina img { transition-duration: 320ms, 320ms, 520ms; }
+.vitrina img.activa { opacity: 1; filter: blur(0); }
+/* la mano se cierra en puño para cambiar de diseño */
+.vitrina.cerrada { transform: scale(0.98) translateY(4px); }
 .vitrina .puno-portada { opacity: 0; filter: blur(6px); }
 .vitrina.cerrada .puno-portada { opacity: 1; filter: blur(0); }
 .vitrina.cerrada img.activa:not(.puno-portada) { opacity: 0; filter: blur(6px); }
-.diseno-portada {
-  position: absolute; z-index: 3; bottom: calc(16svh + 64px); left: 0; right: 0; text-align: center;
-  font: italic 400 1.5rem/1 var(--serif);
+.sub-marca {
+  margin-top: 22px;
+  font: 500 0.78rem/1.4 var(--sans); letter-spacing: 0.45em; text-transform: uppercase; color: var(--tinta-suave);
 }
+.diseno-portada { margin-top: 10px; font: italic 400 1.6rem/1.2 var(--serif); }
 .diseno-portada span { display: inline-block; transition: opacity 260ms var(--salida), transform 360ms var(--salida), filter 260ms var(--salida); }
 .diseno-portada span.sale { opacity: 0; transform: translateY(-0.3em); filter: blur(4px); }
 .diseno-portada span.entra { opacity: 0; transform: translateY(0.35em); filter: blur(4px); transition: none; }
-/* en el celular el texto cae sobre el brazo difuminado: un halo nude lo despega */
-.diseno-portada, .lema { text-shadow: 0 0 14px var(--nude), 0 0 4px var(--nude); }
-.lema {
-  position: absolute; z-index: 3; bottom: calc(9svh + 40px); left: 24px; right: 24px;
-  text-align: center; color: var(--tinta-suave); font-size: 0.95rem; text-wrap: balance;
-}
+.portada-pie { margin-top: auto; padding-top: 24px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.lema { color: var(--tinta-suave); font-size: 0.95rem; text-wrap: balance; max-width: 22rem; }
 .bajar {
-  position: absolute; z-index: 3; bottom: 3svh; left: 0; right: 0; margin-inline: auto; width: max-content;
   display: grid; justify-items: center; gap: 10px; padding: 8px 16px;
   font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none;
 }
 .bajar-linea { width: 1px; height: 36px; background: linear-gradient(var(--tinta) 0 0) 0 -36px / 1px 36px no-repeat, rgb(74 53 48 / 0.18); animation: gota 2.2s cubic-bezier(0.77, 0, 0.175, 1) infinite 2.4s; }
 @keyframes gota { to { background-position: 0 36px, 0 0; } }
 
-/* entrada de la portada: se ve una sola vez, puede ser más larga (Emil: marketing) */
-.js .titulo .palabra { transform: translateY(105%); }
-.js .vitrina { opacity: 0; transform: translateY(28px); filter: blur(10px); }
-.js .diseno-portada, .js .lema, .js .bajar { opacity: 0; transform: translateY(10px); }
-.js.listo .titulo .palabra { transform: none; transition: transform 1100ms var(--salida); }
-.js.listo .titulo > .linea .palabra { transition-delay: 120ms; }
-/* con GSAP, «Nácar» entra letra por letra (SplitText) en vez de entera */
-.con-split .titulo > .linea .palabra { transform: none !important; transition: none !important; }
-.titulo .char { display: inline-block; will-change: transform; }
-.js.listo .titulo .sub .linea:nth-child(1) .palabra { transition-delay: 380ms; }
-.js.listo .titulo .sub .linea:nth-child(2) .palabra { transition-delay: 460ms; }
-.js.listo .vitrina { opacity: 1; transform: none; filter: blur(0); transition: opacity 1200ms var(--salida) 300ms, transform 1400ms var(--salida) 300ms, filter 1200ms var(--salida) 300ms; }
-.js.listo .diseno-portada, .js.listo .lema, .js.listo .bajar { opacity: 1; transform: none; transition: opacity 800ms var(--salida), transform 900ms var(--salida); }
-.js.listo .diseno-portada { transition-delay: 900ms; }
-.js.listo .lema { transition-delay: 1000ms; }
-.js.listo .bajar { transition-delay: 1150ms; }
+/* Intro (solo con JS). Sin .abierta: la ventana está escondida (clip-path) y las letras abajo de su ranura.
+   main.js la abre con GSAP y al final pone .abierta, que es el estado de reposo. */
+.js .portada:not(.abierta) .ventana { clip-path: inset(50% 50%); background: var(--tinta); box-shadow: none; }
+.js .portada:not(.abierta) .letras .txt { transform: translateY(110%); }
+.js .portada:not(.abierta) .vitrina { opacity: 0; }
+.js .portada:not(.abierta) .sub-marca,
+.js .portada:not(.abierta) .diseno-portada,
+.js .portada:not(.abierta) .portada-pie { opacity: 0; transform: translateY(10px); }
+.portada.abierta .sub-marca, .portada.abierta .diseno-portada, .portada.abierta .portada-pie {
+  transition: opacity 800ms var(--salida), transform 900ms var(--salida);
+}
+.portada.abierta .diseno-portada { transition-delay: 120ms; }
+.portada.abierta .portada-pie { transition-delay: 240ms; }
 
 /* ---------- Manicura paso a paso (GSAP ScrollTrigger: la sección se fija y el scroll pinta) ---------- */
 .ritual-fijo {
@@ -168,19 +158,49 @@ a { color: inherit; }
 .paso-n { font: 500 0.75rem/1 var(--sans); letter-spacing: 0.2em; color: var(--tinta-suave); }
 .paso-n::after { content: " / 4"; }
 .paso h3 { font: italic 400 1.6rem/1.15 var(--serif); }
-.paso p { color: var(--tinta-suave); font-size: 0.95rem; }
+.paso p { color: var(--tinta-suave); font-size: 0.95rem; text-wrap: pretty; }
 .ritual-barra { width: 120px; height: 1px; background: rgb(184 138 122 / 0.4); margin-top: 18px; }
 .ritual-barra span { display: block; height: 100%; background: var(--tinta); transform-origin: left; transform: scaleX(0); }
 
 /* ---------- Probador ---------- */
-.probador { display: grid; position: relative; isolation: isolate; --esmalte: #C8102E; }
-/* resplandor del esmalte: la sala toma un poco del color elegido */
-.probador::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 50%; top: 18%; width: min(80vw, 520px); aspect-ratio: 1; translate: -50% 0;
-  border-radius: 50%; background: var(--esmalte); opacity: 0.16; filter: blur(90px);
-  transition: background-color 700ms var(--salida);
+/* Probador: el color elegido inunda la sección (idea de «Smoothie Slider»).
+   --fondo = el esmalte mezclado con nude (pastel); --esmalte = el color puro. Los pone main.js. */
+.probador {
+  --esmalte: #C8102E; --fondo: #EBBDB9;
+  --tinta-suave: #523A33;   /* sobre los fondos de color, el café claro no llegaba a 4,5:1 */
+  display: grid; position: relative; isolation: isolate; overflow: hidden;
+  margin: 0 8px; border-radius: 28px; background: var(--fondo);
+  padding-top: 28px;
 }
+.inundacion {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  clip-path: inset(0 0 0 100%);   /* escondida a la derecha; el barrido la abre hacia la izquierda */
+}
+/* frascos desenfocados al fondo: fotos del mismo frasco 3D (técnica de ALTURA: blur + poca opacidad) */
+.frasco-fondo {
+  position: absolute; z-index: -1; pointer-events: none; width: clamp(110px, 30vw, 230px); height: auto;
+  filter: blur(14px); opacity: 0.4; transition: opacity 500ms var(--salida);
+}
+.frasco-fondo:not([src]) { opacity: 0; }
+.frasco-fondo.f1 { top: 4%; right: -6%; rotate: 14deg; }
+.frasco-fondo.f2 { bottom: 16%; left: -8%; rotate: -12deg; width: clamp(130px, 36vw, 270px); }
+.escena-caja { position: relative; container-type: inline-size; }
+/* la palabra gigante del color, detrás de la mano */
+.palabra-gigante {
+  position: absolute; z-index: 0; left: 0; right: 0; top: 30%; text-align: center; pointer-events: none;
+  font: italic 400 min(calc(100cqw / (var(--letras, 6) * 0.52)), 15rem)/1 var(--serif);
+  letter-spacing: -0.03em; color: var(--esmalte); white-space: nowrap;
+}
+.palabra-gigante span { display: inline-block; transition: opacity 360ms var(--salida), transform 520ms var(--salida), filter 360ms var(--salida); }
+.palabra-gigante span.sale { opacity: 0; transform: translateX(-12%); filter: blur(6px); }
+.palabra-gigante span.entra { opacity: 0; transform: translateX(16%); filter: blur(6px); transition: none; }
+.escena { position: relative; z-index: 1; }
+.frasco3d {
+  position: absolute; z-index: 2; right: 2%; bottom: 6%; width: 30%; aspect-ratio: 0.62; height: auto;
+  touch-action: pan-y; cursor: grab;   /* de lado gira el frasco; de arriba abajo sigue el scroll */
+}
+.frasco3d:active { cursor: grabbing; }
+.frasco3d.sin-3d { display: none; }
 .invitacion { font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tinta-suave); margin-bottom: 4px; }
 .escena {
   height: 56svh; min-height: 380px; overflow: hidden;
@@ -304,7 +324,7 @@ h2 {
 }
 .lista-precios li:first-child { border-top: var(--borde); }
 .puntos { flex: 1; border-bottom: 1px dotted var(--rosa); transform: translateY(-4px); }
-.aparte { text-align: center; color: var(--tinta-suave); margin-top: 20px; font-size: 0.95rem; }
+.aparte { text-align: center; color: var(--tinta-suave); margin-top: 20px; font-size: 0.95rem; text-wrap: pretty; }
 .sucursales .aparte { margin: -12px 0 28px; }
 .lista-sucursales { display: grid; gap: 0; }
 .lista-sucursales li {
@@ -331,7 +351,7 @@ h2 {
 @media (min-width: 900px) {
   html { font-size: 112.5%; } /* 18 px: en escritorio todo se lee más grande */
   .cabecera { padding: 28px 48px 0; font-size: 0.8rem; }
-  .titulo .sub { font-size: 0.85rem; }
+  .sub-marca { font-size: 0.85rem; }
   .diseno-portada { font-size: 2.2rem; }
   .lema { font-size: 1.1rem; }
   .bajar { font-size: 0.78rem; }
@@ -354,12 +374,11 @@ h2 {
   .pie-fila { grid-template-columns: repeat(3, 1fr); padding: 0 28px; }
   .pie-fila p:first-child { text-align: left; }
   .pie-fila p:last-child { text-align: right; }
-  .titulo { top: 10svh; width: max-content; margin-inline: auto; }
-  .titulo .sub { text-align: right; margin-top: 0.2rem; } /* a la derecha: el centro lo tapa la mano */
-  .vitrina { height: 86svh; bottom: 0; }
-  .diseno-portada { left: 48px; right: auto; bottom: calc(9svh + 84px); text-align: left; }
-  .lema { left: 48px; right: auto; bottom: 9svh; text-align: left; max-width: 22rem; }
-  .bajar { left: auto; right: 48px; margin: 0; bottom: 9svh; }
+  .portada { padding-top: max(96px, 11svh); }
+  .rotulo { font-size: 11.5vw; gap: 1.6vw; }
+  .ventana { --vw: 21vw; --vh: min(40vw, 60svh); }
+  .portada-pie { width: 100%; max-width: 1240px; padding: 24px 48px 0; grid-template-columns: 1fr auto; align-items: end; justify-items: start; text-align: left; }
+  .bajar { justify-self: end; }
   .ritual-fijo { grid-template-columns: 1fr 1fr; grid-template-rows: none; align-items: center; max-width: 1180px; margin: 0 auto; }
   /* la mano mide 145svh pero la sección corta a 100svh: el fundido debe terminar ANTES del corte (≈73 %) */
   .ritual-mano { height: 145svh; align-self: start; margin-top: -6svh; justify-self: end;
@@ -368,35 +387,40 @@ h2 {
   .ritual h2 { font-size: 2.6rem; margin-bottom: 28px; text-wrap: balance; max-width: 12em; }
   .pasos { min-height: 0; display: grid; gap: 14px; }
   /* en escritorio se ven los 4 pasos; el activo se enciende */
-  .paso { position: static; grid-template-columns: 2.6rem 1fr; justify-items: start; text-align: left; opacity: 0.4; filter: none; transform: none; }
+  .paso { position: static; grid-template-columns: 2.6rem 1fr; justify-items: start; text-align: left; opacity: 0.8; filter: none; transform: none; }
   .paso.activo { opacity: 1; }
   .paso h3 { font-size: 1.7rem; }
-  .paso p { font-size: 0.9rem; }
+  .paso p { font-size: 0.9rem; color: var(--tinta); } /* con el paso apagado al 80 % sigue pasando 4,5:1 */
   .paso-n::after { content: ""; }
-  .paso-n { padding-top: 0.7em; }
+  .paso-n { padding-top: 0.7em; color: var(--tinta); }
   .ritual-barra { width: 220px; margin-top: 32px; }
   .probador {
     grid-template-columns: 1fr 1fr; align-items: center;
-    max-width: 1180px; margin: 0 auto; min-height: calc(100svh - 60px);
+    margin: 0 16px; border-radius: 40px; min-height: calc(100svh - 60px);
+    padding-inline: max(0px, calc((100% - 1180px) / 2));
   }
+  .frasco-fondo.f1 { top: 6%; right: 3%; }
+  .frasco-fondo.f2 { bottom: 8%; left: 2%; }
   .escena { height: calc(100svh - 60px); min-height: 600px; }
   .lienzo { height: calc((100svh - 60px) * 1.3); min-height: 780px; margin-top: -40px; }
-  .probador { padding-top: 14svh; } /* aire entre el brazo del paso a paso y la mano del probador */
+  .probador { padding-top: 6svh; }
   .panel { justify-items: start; text-align: left; padding: 0 48px 0 24px; }
   .muestras { flex-wrap: wrap; overflow: visible; width: auto; margin: 10px 0 0; padding: 14px 0 16px; max-width: 24rem; }
   .servicios, .sucursales { padding-top: 112px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .titulo .palabra, .js .vitrina, .js .diseno-portada, .js .lema, .js .bajar { transform: none !important; filter: none !important; opacity: 1 !important; transition: none !important; }
+  .portada .ventana, .portada .vitrina, .portada .sub-marca, .portada .diseno-portada, .portada .portada-pie { transform: none !important; filter: none !important; opacity: 1 !important; transition: none !important; }
+  .palabra-gigante span { transition: none; }
+  .portada .letras .txt { transform: none !important; }
   .bajar-linea { animation: none; }
-  .vitrina img { transition: opacity 200ms linear; filter: none; transform: none; }
+  .vitrina img { transition: opacity 200ms linear; filter: none; }
   .lienzo, .lienzo.cerrada, .vitrina.cerrada { transform: none; transition: none; }
   .js .tarjeta .arco { clip-path: none !important; }
   .paso { position: static; opacity: 1; transform: none; filter: none; }
   .pasos { min-height: 0; display: grid; gap: 14px; }
   .ritual-fijo { height: auto; }
   .ritual-texto { position: static; }
-  .probador::before { transition: none; }
+  .frasco-fondo { transition: none; }
   .puno { display: none; }
 }
