@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nácar Nail Studio · Prueba tu color</title>
+  <meta name="description" content="Prueba colores de esmalte sobre una mano real y reserva tu cita por WhatsApp. Marca inventada, demo de portafolio.">
+  <meta name="theme-color" content="#F3E4DD">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- vista previa al compartir el link (WhatsApp/TikTok necesitan la URL completa) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nácar Nail Studio · Prueba tu color">
+  <meta property="og:description" content="Prueba colores de esmalte sobre una mano real y reserva por WhatsApp.">
+  <meta property="og:image" content="https://nobody2077.github.io/nacar-nail-studio/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="img/portada/francesa.webp" as="image">
+  <link rel="preload" href="fonts/bodoni-moda-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/lenis.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="#inicio" aria-label="Nácar Nail Studio, inicio">NÁCAR <span>NAIL STUDIO</span></a>
+    <a class="enlace-fino" href="#sucursales">Sucursales</a>
+  </header>
+
+  <main id="inicio">
+    <section class="portada" aria-labelledby="titulo">
+      <h1 id="titulo" class="titulo">
+        <span class="linea"><span class="palabra">Nácar</span></span>
+        <span class="sub"><span class="linea"><span class="palabra">Nail</span></span> <span class="linea"><span class="palabra">Studio</span></span></span>
+      </h1>
+      <div class="vitrina" aria-hidden="true">
+        <img src="img/portada/francesa.webp" width="756" height="1344" alt="" class="activa">
+        <img src="img/portada/cromo.webp" width="756" height="1344" alt="" loading="lazy">
+        <img src="img/portada/flores.webp" width="756" height="1344" alt="" loading="lazy">
+        <img src="img/portada/ombre.webp" width="756" height="1344" alt="" loading="lazy">
+        <img src="img/portada/rojo.webp" width="756" height="1344" alt="" loading="lazy">
+        <img class="puno-portada" src="img/puno.webp" width="756" height="1344" alt="">
+      </div>
+      <p class="diseno-portada" aria-hidden="true"><span id="diseno-portada">Francesa</span></p>
+      <p class="lema">Manicura y nail art en La Paz. Elige tu color antes de llegar.</p>
+      <a class="bajar" href="#probar">Prueba tu color<span class="bajar-linea" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="ritual" aria-labelledby="titulo-ritual">
+      <div class="ritual-fijo">
+        <div class="ritual-mano" aria-hidden="true">
+          <img src="img/mano.webp" width="756" height="1344" alt="" loading="lazy">
+          <canvas class="unas-ritual" width="416" height="344"></canvas>
+        </div>
+        <div class="ritual-texto">
+          <h2 id="titulo-ritual">Tu manicura, paso a paso</h2>
+          <ol class="pasos">
+          <li class="paso"><span class="num paso-n">1</span><div><h3>Forma</h3><p>Limamos en almendra y cuidamos la cutícula.</p></div></li>
+          <li class="paso"><span class="num paso-n">2</span><div><h3>Primera capa</h3><p>El color entra desde la cutícula hasta la punta.</p></div></li>
+          <li class="paso"><span class="num paso-n">3</span><div><h3>Segunda capa</h3><p>Más cuerpo, sin vetas ni transparencias.</p></div></li>
+          <li class="paso"><span class="num paso-n">4</span><div><h3>Brillo final</h3><p>Un top coat que sella el color y refleja la luz.</p></div></li>
+          </ol>
+          <div class="ritual-barra" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="probador" id="probar" aria-labelledby="titulo-probar">
+      <h2 id="titulo-probar" class="sr-only">Prueba tu color</h2>
+      <div class="escena" aria-hidden="true">
+        <div class="lienzo">
+          <img class="mano" src="img/mano.webp" width="756" height="1344" alt="">
+          <canvas class="unas" width="416" height="344"></canvas>
+          <img class="puno" src="img/puno.webp" width="756" height="1344" alt="" decoding="async">
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="sr-only" aria-live="polite" id="anuncio"></p>
+        <p class="invitacion">Toca un color y mira cómo queda</p>
+        <p id="nombre-color" class="nombre-color"><span>Rojo cereza</span></p>
+        <p class="detalle"><span id="acabado">Semipermanente</span> · desde <span id="precio" class="num">80</span> Bs</p>
+
+        <div class="muestras" role="radiogroup" aria-label="Elige un color de esmalte" id="muestras"></div>
+
+        <a class="boton" id="reservar" href="#" target="_blank" rel="noopener">Reservar este color</a>
+        <p class="nota">Te abrimos WhatsApp con el color ya escrito.</p>
+      </div>
+    </section>
+
+    <section class="disenos" aria-labelledby="titulo-disenos">
+      <h2 id="titulo-disenos">Diseños de la casa</h2>
+      <p class="aparte">Para cuando un solo color no alcanza.</p>
+      <ul class="galeria">
+        <li class="tarjeta">
+          <div class="arco"><img src="img/portada/francesa.webp" width="756" height="1344" alt="Mano con uñas francesa: punta blanca clásica" loading="lazy"></div>
+          <h3>Francesa</h3>
+          <p>Punta blanca clásica</p>
+          <p class="num precio">desde 90 Bs</p>
+          <a class="enlace-fino" data-diseno="Francesa" href="#" target="_blank" rel="noopener">Reservar este diseño</a>
+        </li>
+        <li class="tarjeta">
+          <div class="arco"><img src="img/portada/cromo.webp" width="756" height="1344" alt="Mano con uñas cromo perla: brillo perlado de espejo" loading="lazy"></div>
+          <h3>Cromo perla</h3>
+          <p>Brillo perlado de espejo</p>
+          <p class="num precio">desde 120 Bs</p>
+          <a class="enlace-fino" data-diseno="Cromo perla" href="#" target="_blank" rel="noopener">Reservar este diseño</a>
+        </li>
+        <li class="tarjeta">
+          <div class="arco"><img src="img/portada/flores.webp" width="756" height="1344" alt="Mano con uñas florcitas: margaritas pintadas a mano" loading="lazy"></div>
+          <h3>Florcitas</h3>
+          <p>Margaritas pintadas a mano</p>
+          <p class="num precio">desde 130 Bs</p>
+          <a class="enlace-fino" data-diseno="Florcitas" href="#" target="_blank" rel="noopener">Reservar este diseño</a>
+        </li>
+        <li class="tarjeta">
+          <div class="arco"><img src="img/portada/ombre.webp" width="756" height="1344" alt="Mano con uñas baby boomer: degradado de nude a blanco" loading="lazy"></div>
+          <h3>Baby boomer</h3>
+          <p>Degradado de nude a blanco</p>
+          <p class="num precio">desde 120 Bs</p>
+          <a class="enlace-fino" data-diseno="Baby boomer" href="#" target="_blank" rel="noopener">Reservar este diseño</a>
+        </li>
+        <li class="tarjeta">
+          <div class="arco"><img src="img/portada/rojo.webp" width="756" height="1344" alt="Mano con uñas rojo clásico: semipermanente, uña entera" loading="lazy"></div>
+          <h3>Rojo clásico</h3>
+          <p>Semipermanente, uña entera</p>
+          <p class="num precio">desde 80 Bs</p>
+          <a class="enlace-fino" data-diseno="Rojo clásico" href="#" target="_blank" rel="noopener">Reservar este diseño</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="servicios" aria-labelledby="titulo-servicios">
+      <div class="servicios-intro">
+        <h2 id="titulo-servicios">Servicios</h2>
+        <p class="aparte">Cada cita incluye limado, cutícula e hidratación de manos.</p>
+      </div>
+      <ul class="lista-precios">
+        <li><span>Esmaltado tradicional</span><span class="puntos" aria-hidden="true"></span><span class="num">desde 40 Bs</span></li>
+        <li><span>Semipermanente</span><span class="puntos" aria-hidden="true"></span><span class="num">desde 80 Bs</span></li>
+        <li><span>Uñas en gel</span><span class="puntos" aria-hidden="true"></span><span class="num">desde 150 Bs</span></li>
+        <li><span>Nail art</span><span class="puntos" aria-hidden="true"></span><span class="num">+10 Bs por uña</span></li>
+        <li><span>Retiro de gel</span><span class="puntos" aria-hidden="true"></span><span class="num">30 Bs</span></li>
+      </ul>
+    </section>
+
+    <section class="sucursales" id="sucursales" aria-labelledby="titulo-sucursales">
+      <h2 id="titulo-sucursales">Sucursales</h2>
+      <p class="aparte">Lunes a sábado, de 10:00 a 20:00.</p>
+      <ul class="lista-sucursales">
+        <li>
+          <h3>Sopocachi</h3>
+          <p>Calle Los Jazmines 412</p>
+          <a class="enlace-fino" data-sucursal="Sopocachi" href="#" target="_blank" rel="noopener">Reservar en Sopocachi</a>
+        </li>
+        <li>
+          <h3>Calacoto</h3>
+          <p>Av. Las Magnolias 1180</p>
+          <a class="enlace-fino" data-sucursal="Calacoto" href="#" target="_blank" rel="noopener">Reservar en Calacoto</a>
+        </li>
+        <li>
+          <h3>Miraflores</h3>
+          <p>Pasaje La Perla 27</p>
+          <a class="enlace-fino" data-sucursal="Miraflores" href="#" target="_blank" rel="noopener">Reservar en Miraflores</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie-fila">
+      <p>Sopocachi · Calacoto · Miraflores</p>
+      <p>Lunes a sábado, 10:00 – 20:00</p>
+      <p>Marca inventada · demo de portafolio</p>
+    </div>
+    <p class="marca-pie" aria-hidden="true">Nácar</p>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
